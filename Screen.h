@@ -2,15 +2,15 @@
 #define SCREEN_H
 
 #include <vector>
-
+using namespace std;
 class Screen
 {
 private:
-    std::vector<int> buffer;
+    vector<int> buffer;
 
 public:
     void write(int value);
-    const std::vector<int>& getBuffer() const;
+    const vector<int>& getBuffer() const;
     void clear();
 };
 
