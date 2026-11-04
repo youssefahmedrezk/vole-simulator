@@ -3,10 +3,7 @@
 
 #include <vector>
 using namespace std;
-<<<<<<< Updated upstream
-=======
 
->>>>>>> Stashed changes
 class Screen
 {
 private:
