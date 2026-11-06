@@ -1,5 +1,5 @@
 #include "Instruction.h"
-#includ <string>
+#include <string>
 using namespace std;
 int Instruction :: ToNum(char c) {
     if (c >= '0' && c<= '9')
