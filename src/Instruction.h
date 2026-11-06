@@ -13,7 +13,7 @@ class Instruction{
     int ToNum(char c);
     public:
     Instruction (std::string hex4);
-    bool isvalid() const;
+    bool isValid() const;
     int getOpcode() const;
     int getR() const;
     int getS() const;
