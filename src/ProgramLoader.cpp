@@ -2,15 +2,10 @@
 #include <fstream>
 #include <string>
 #include <cctype>
+#include <vector>
+#include "Instruction.h"
 using namespace std;
 
-bool isEven(int n)
-{
-    if(n %2 == 0)
-        return true;
-    else    
-        return false;
-}
 
 
 LoadResult ProgramLoader :: loadProgram(const std :: string &path, int startAddr, Memory &mem)
@@ -62,7 +57,14 @@ LoadResult ProgramLoader :: loadProgram(const std :: string &path, int startAddr
             }
 
         }
-        // instruction :: isValid
+        
+        Instruction inst(instruct);
+        if (!inst.isValid())
+        {
+            LoadResult result;
+            result.errorMessage = "Error instruction is not Valid in line: " + to_string(lineNumber);
+            return result;
+        }
         
         validInstruction.push_back(instruct);
     }
@@ -94,6 +96,7 @@ LoadResult ProgramLoader :: loadProgram(const std :: string &path, int startAddr
 
         currentAddr += 2;
     }
+
     LoadResult result;
     result.success = true;
     result.instructionCount = validInstruction.size();
@@ -102,7 +105,7 @@ LoadResult ProgramLoader :: loadProgram(const std :: string &path, int startAddr
 
 bool ProgramLoader ::isValidStartAddress(int startAddr) const
 {
-    if (isEven(startAddr) && startAddr >=0 && startAddr <=255)
+    if (startAddr % 2 == 0 && startAddr >=0 && startAddr <=255)
         return true;
 
     return false;

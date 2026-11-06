@@ -61,17 +61,19 @@ void DisplayManager ::showScreen(const Screen& screen) const
     cout <<dec <<setfill(' ');
 }
 
-// void DisplayManager ::showPCAndIR(const CPU &cpu) const
-// {
-
-// }
-
-void DisplayManager ::showMachineState(/*const CPU&cpu,*/const Memory &mem, const RegisterFile &regs, const Screen &screen) const
+void DisplayManager ::showPCAndIR(const CPU &cpu) const
 {
-    // cout <<"CPU:\n";
-    // showPCAndIR(cpu);
+    cout <<setfill('0') <<uppercase <<hex <<setw(2) <<"PC: " <<cpu.getpc()<<'\n';
+    cout <<dec <<setfill(' ');
+    cout <<"IR: " <<cpu.getIR()<<'\n';
+}
 
-    cout <<"Memory:\n";
+void DisplayManager ::showMachineState(const CPU&cpu, const Memory &mem, const RegisterFile &regs, const Screen &screen) const
+{
+    cout <<"\nCPU:\n";
+    showPCAndIR(cpu);
+
+    cout <<"\nMemory:\n";
     showMemory(mem);
 
     cout <<"\nRegisters:\n";
