@@ -63,7 +63,7 @@ void DisplayManager ::showScreen(const Screen& screen) const
 
 void DisplayManager ::showPCAndIR(const CPU &cpu) const
 {
-    cout <<setfill('0') <<uppercase <<hex <<"PC: " <<setw(2) <<cpu.getpc()<<'\n';
+    cout <<setfill('0') <<uppercase <<hex <<"PC: " <<setw(2) <<cpu.getPC()<<'\n';
     cout <<dec <<setfill(' ');
     cout <<"IR: " <<cpu.getIR()<<'\n';
 }
