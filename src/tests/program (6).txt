@@ -1,0 +1,25 @@
+VOLE MACHINE PROGRAM 2 Title: Conditional Jump Example Description: This
+program demonstrates the conditional jump instruction. It loads the
+value 01 into registers 0 and 1. The jump instruction checks whether
+register 1 equals register 0. If they are equal, execution jumps to
+address 08 and skips the instruction at address 06. Otherwise, execution
+continues normally and loads 0A into register 0. The program then stores
+register 0 in memory address 10 and stops.
+
+Program (each instruction is 4 hexadecimal digits): 2001 2101 B108 200A
+3010 C000
+
+Instruction addresses and explanation: Address 00: 2001 - Load
+hexadecimal value 01 into register 0. Address 02: 2101 - Load
+hexadecimal value 01 into register 1. Address 04: B108 - If register 1
+equals register 0, jump to address 08. Address 06: 200A - If the jump is
+not taken, load 0A into register 0. Address 08: 3010 - Store register 0
+in memory address 10. Address 0A: C000 - Stop the program.
+
+Expected result: Because registers 0 and 1 both contain 01, the jump is
+taken to address 08. The instruction at address 06 is skipped. Memory
+address 10 contains 01.
+
+Note: The PC advances by 2 bytes during normal execution. A successful
+jump sets the PC to the specified address. This example uses the
+conditional jump instruction, not screen output.
