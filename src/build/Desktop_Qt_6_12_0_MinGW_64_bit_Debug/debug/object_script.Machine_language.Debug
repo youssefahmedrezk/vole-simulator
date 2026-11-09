@@ -1,0 +1,10 @@
+debug/main.o
+debug/ALU.o
+debug/CPU.o
+debug/Instruction.o
+debug/Memory.o
+debug/ProgramLoader.o
+debug/RegisterFile.o
+debug/Screen.o
+debug/mainwindow.o
+debug/moc_mainwindow.o

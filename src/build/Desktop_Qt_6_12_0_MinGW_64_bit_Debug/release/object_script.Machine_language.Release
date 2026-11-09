@@ -1,0 +1,10 @@
+release/main.o
+release/ALU.o
+release/CPU.o
+release/Instruction.o
+release/Memory.o
+release/ProgramLoader.o
+release/RegisterFile.o
+release/Screen.o
+release/mainwindow.o
+release/moc_mainwindow.o
