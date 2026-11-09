@@ -7,6 +7,17 @@
 using namespace std;
 
 
+void removeBOM(string& line)
+{
+    if (line.size() >= 3 &&
+        static_cast<unsigned char>(line[0]) == 0xEF &&
+        static_cast<unsigned char>(line[1]) == 0xBB &&
+        static_cast<unsigned char>(line[2]) == 0xBF)
+    {
+        line.erase(0, 3);
+    }
+}
+
 
 LoadResult ProgramLoader :: loadProgram(const std :: string &path, int startAddr, Memory &mem)
 {
@@ -25,14 +36,22 @@ LoadResult ProgramLoader :: loadProgram(const std :: string &path, int startAddr
         return result;
     }
 
+    
+
     string line;
     vector <string> validInstruction; // store valid instruction code in vector
     int lineNumber=0;
     while(getline(inFile, line))
     {
-        string instruct = stripComments(line);
         lineNumber++;
+        if (lineNumber == 1)
+        {
+            removeBOM(line);
+        }
+        string instruct = stripComments(line);
         
+
+
         if (instruct == "")
         {
             continue;
