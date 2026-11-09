@@ -3,7 +3,7 @@
 
 #include <string>
 #include "Memory.h"
-#include "registerFile.h"
+#include "RegisterFile.h"
 #include "Screen.h"
 
 struct LoadResult
