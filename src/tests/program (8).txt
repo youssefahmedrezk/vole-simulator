@@ -1,0 +1,29 @@
+﻿CS213—A2-Vole machine programs 
+Section37,38
+20250167-20250171-2025286-20251105
+
+
+
+
+
+
+; Vole machine program 2
+; Purpose: Load two bit patterns into registers, perform an OR
+; logical operation between them, and store the result in memory location[02]
+200F ; load num1 in register 0
+2133 ; load num2 in register 1
+7201 ; apply or operation on rigter 0 and 1 in register 2 
+3202 ; store the value into memory[02]
+C000 ; Halt
+
+
+
+
+; Vole machine program 2
+; Purpuse: Rotate 1, and display result on screen.
+
+
+2001 ; load 1 in register 0.
+A001 ; rotate to the right with a shift amount of 1 bit
+3000 ; store register 0 into memory [00]
+C000 ; Halt
